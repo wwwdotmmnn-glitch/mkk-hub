@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#171b31">
+<link rel="icon" type="image/svg+xml" href="/icon.svg">
+<link rel="apple-touch-icon" href="/icon.svg">
+
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>ألعاب mkk · المساعد الذكي · العمل</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      * { box-sizing: border-box; }
+      :root {
+        --bg: #f4f5f9;
+        --surface: #ffffff;
+        --ink: #14161f;
+        --muted: #5c6070;
+        --line: #e3e5ee;
+        --chip: #eef0f6;
+        --bar: rgba(255,255,255,.92);
+        --shadow: 0 18px 40px -18px rgba(20,22,40,.28);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0c0e16;
+          --surface: #161927;
+          --ink: #f2f3f9;
+          --muted: #a3a8bc;
+          --line: #262b40;
+          --chip: #1f2438;
+          --bar: rgba(18,21,34,.92);
+          --shadow: 0 18px 40px -18px rgba(0,0,0,.7);
+        }
+      }
+      html[data-theme="light"] {
+        --bg: #f4f5f9; --surface: #ffffff; --ink: #14161f; --muted: #5c6070;
+        --line: #e3e5ee; --chip: #eef0f6; --bar: rgba(255,255,255,.92);
+        --shadow: 0 18px 40px -18px rgba(20,22,40,.28);
+      }
+      html[data-theme="dark"] {
+        --bg: #0c0e16; --surface: #161927; --ink: #f2f3f9; --muted: #a3a8bc;
+        --line: #262b40; --chip: #1f2438; --bar: rgba(18,21,34,.92);
+        --shadow: 0 18px 40px -18px rgba(0,0,0,.7);
+      }
+      body {
+        margin: 0;
+        font-family: "Rubik", system-ui, -apple-system, "Segoe UI", sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.65;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+        transition: background .25s ease, color .25s ease;
+      }
+      .wrap { max-width: 1080px; margin: 0 auto; padding: 24px 18px 48px; }
+
+      /* ---------- top row ---------- */
+      .topbar { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+      .greeting { margin: 0; font-size: clamp(26px, 5vw, 34px); font-weight: 800; line-height: 1.35; }
+      .greeting-sub { margin: 2px 0 0; color: var(--muted); font-size: 15.5px; }
+      .controls { display: flex; align-items: center; gap: 10px; flex: none; }
+      .lang-switch {
+        display: flex; padding: 4px; gap: 2px; border-radius: 14px;
+        border: 1px solid var(--line); background: var(--surface);
+      }
+      .lang-switch button {
+        border: 0; background: transparent; color: var(--muted); cursor: pointer;
+        font: inherit; font-size: 14.5px; font-weight: 700; line-height: 1;
+        padding: 9px 13px; border-radius: 10px; min-height: 36px;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .lang-switch button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+      .theme-btn {
+        width: 44px; height: 44px; border-radius: 14px; flex: none;
+        border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+        display: grid; place-items: center; cursor: pointer;
+      }
+      .theme-btn svg { width: 21px; height: 21px; }
+      .theme-btn .sun { display: none; }
+      html[data-theme="dark"] .theme-btn .sun { display: block; }
+      html[data-theme="dark"] .theme-btn .moon { display: none; }
+      @media (prefers-color-scheme: dark) {
+        html:not([data-theme]) .theme-btn .sun { display: block; }
+        html:not([data-theme]) .theme-btn .moon { display: none; }
+      }
+
+      /* ---------- cards ---------- */
+      .cards { display: grid; grid-template-columns: 1fr; gap: 18px; margin-top: 24px; }
+      @media (min-width: 820px) { .cards { grid-template-columns: repeat(3, 1fr); gap: 20px; } }
+      .card {
+        display: flex; flex-direction: column; text-decoration: none; color: inherit;
+        background: var(--surface); border: 1px solid var(--line); border-radius: 26px;
+        overflow: hidden; box-shadow: var(--shadow);
+        transition: transform .18s ease, border-color .18s ease;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .card:active { transform: scale(.985); }
+      @media (hover: hover) { .card:hover { transform: translateY(-4px); } }
+      .card-head {
+        position: relative; height: 150px; display: grid; place-items: center; overflow: hidden;
+      }
+      .card-head::after {
+        content: ""; position: absolute; inset: 0;
+        background-image: radial-gradient(rgba(255,255,255,.22) 1.6px, transparent 1.7px);
+        background-size: 22px 22px;
+        mask-image: linear-gradient(180deg, rgba(0,0,0,.9), transparent 85%);
+        -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,.9), transparent 85%);
+      }
+      .card-head .big-icon {
+        position: relative; z-index: 1; width: 84px; height: 84px; border-radius: 26px;
+        display: grid; place-items: center; color: #fff;
+        background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.35);
+        backdrop-filter: blur(2px);
+      }
+      .card-head .big-icon svg { width: 46px; height: 46px; }
+      .head-games    { background: linear-gradient(140deg, #4c1d95, #7c3aed 58%, #a855f7); }
+      .head-ai       { background: linear-gradient(140deg, #155e75, #0ea5b7 58%, #2dd4bf); }
+      .head-services { background: linear-gradient(140deg, #b45309, #f59e0b 58%, #fbbf24); }
+      .card-body { padding: 20px 20px 6px; flex: 1; display: flex; flex-direction: column; }
+      .card-title { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; }
+      .card-title h2 { margin: 0; font-size: 22px; font-weight: 800; }
+      .card-title .latin { color: var(--muted); font-size: 14px; font-weight: 600; direction: ltr; unicode-bidi: embed; }
+      .card-desc { margin: 8px 0 0; color: var(--muted); font-size: 15px; }
+      .chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 14px; }
+      .chip {
+        font-size: 13px; font-weight: 600; padding: 4px 11px; border-radius: 999px;
+        background: var(--chip); color: var(--ink);
+      }
+      .card-foot {
+        display: flex; align-items: center; padding: 16px 20px 20px; margin-top: auto;
+      }
+      .open-btn {
+        display: inline-flex; align-items: center; gap: 8px;
+        font-weight: 700; font-size: 15.5px; color: #fff;
+        padding: 10px 18px; border-radius: 14px; min-height: 44px; white-space: nowrap; flex: none;
+      }
+      .open-btn svg { width: 17px; height: 17px; }
+      html[dir="ltr"] .open-btn svg { transform: scaleX(-1); }
+      .btn-games    { background: #7c3aed; }
+      .btn-ai       { background: #0891b2; }
+      .btn-services { background: #d97706; }
+
+      /* ---------- install ---------- */
+      .install {
+        margin-top: 34px; background: var(--surface); border: 1px solid var(--line);
+        border-radius: 26px; padding: 24px 22px; box-shadow: var(--shadow);
+      }
+      .install h2 { margin: 0; font-size: 20px; font-weight: 800; display: flex; align-items: center; gap: 10px; }
+      .install h2 svg { width: 24px; height: 24px; flex: none; }
+      .install > p { margin: 8px 0 0; color: var(--muted); font-size: 15px; }
+      .install-grid { display: grid; grid-template-columns: 1fr; gap: 16px; margin-top: 18px; }
+      @media (min-width: 700px) { .install-grid { grid-template-columns: 1fr 1fr; } }
+      .install-box { background: var(--chip); border-radius: 18px; padding: 16px 18px; }
+      .install-box h3 { margin: 0 0 8px; font-size: 15.5px; font-weight: 700; }
+      .install-box ol { margin: 0; padding-inline-start: 20px; color: var(--muted); font-size: 14.5px; }
+      .install-box li { margin: 4px 0; }
+      .install-box b { color: var(--ink); font-weight: 600; }
+
+      /* ---------- mobile app bar ---------- */
+      .appbar {
+        position: fixed; inset-inline: 0; bottom: 0; z-index: 20;
+        display: flex; background: var(--bar); backdrop-filter: blur(14px);
+        border-top: 1px solid var(--line);
+        padding: 6px 10px calc(6px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+      }
+      .appbar a {
+        flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px;
+        text-decoration: none; color: var(--muted); font-size: 12.5px; font-weight: 600;
+        padding: 7px 4px; border-radius: 14px; min-height: 52px; justify-content: center;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .appbar a svg { width: 24px; height: 24px; }
+      .appbar a:active { background: var(--chip); }
+      .appbar .c-games { color: #7c3aed; }
+      .appbar .c-ai { color: #0891b2; }
+      .appbar .c-services { color: #d97706; }
+      @media (min-width: 820px) { .appbar { display: none; } }
+      @media (max-width: 819px) {
+        body { padding-bottom: calc(78px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * { transition: none !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="topbar">
+        <div>
+          <h1 class="greeting" id="greeting">أهلاً بك 👋</h1>
+          <p class="greeting-sub" data-i18n="sub">اختر من أين تبدأ</p>
+        </div>
+        <div class="controls">
+          <div class="lang-switch" role="group" aria-label="اللغة · Taal">
+            <button type="button" id="langAr" aria-pressed="true">العربية</button>
+            <button type="button" id="langNl" aria-pressed="false">Nederlands</button>
+          </div>
+          <button class="theme-btn" id="themeBtn" type="button" aria-label="تبديل المظهر الفاتح والداكن">
+            <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>
+            <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="cards">
+        <!-- ١: الألعاب -->
+        <a class="card" data-base="https://games-one-ashen.vercel.app/" href="https://games-one-ashen.vercel.app/?lang=ar" target="_blank" rel="noopener">
+          <div class="card-head head-games">
+            <div class="big-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 7h11a5 5 0 0 1 4.9 6l-.6 2.6a3.4 3.4 0 0 1-5.9 1.6L14.6 16H9.4l-1.3 1.2a3.4 3.4 0 0 1-5.9-1.6L1.6 13A5 5 0 0 1 6.5 7z"/><path d="M7 10.5v3M5.5 12h3"/><circle cx="15.6" cy="10.8" r=".4" fill="currentColor"/><circle cx="18" cy="13.2" r=".4" fill="currentColor"/></svg>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="card-title"><h2 data-i18n="gamesTitle">ألعاب <bdi>mkk</bdi></h2></div>
+            <p class="card-desc" data-i18n="gamesDesc">أربع ألعاب جماعية مع الأصدقاء والعائلة من أي هاتف، بغرف خاصة ورمز دخول.</p>
+            <div class="chips">
+              <span class="chip" data-i18n="game1">برا السالفة</span>
+              <span class="chip" data-i18n="game2">الغمزة الخفية</span>
+              <span class="chip" data-i18n="game3">كم تعرفني؟</span>
+              <span class="chip" data-i18n="game4">اعترافات مجهولة</span>
+            </div>
+          </div>
+          <div class="card-foot">
+            <span class="open-btn btn-games"><span data-i18n="gamesBtn">العب الآن</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+            </span>
+          </div>
+        </a>
+
+        <!-- ٢: المساعد الذكي -->
+        <a class="card" data-base="https://mkk-ai.vercel.app/" href="https://mkk-ai.vercel.app/?lang=ar" target="_blank" rel="noopener">
+          <div class="card-head head-ai">
+            <div class="big-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><rect x="7" y="7" width="10" height="10" rx="3"/><circle cx="10.2" cy="11.4" r=".5" fill="currentColor"/><circle cx="13.8" cy="11.4" r=".5" fill="currentColor"/><path d="M10 14.6c.6.5 1.3.8 2 .8s1.4-.3 2-.8"/></svg>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="card-title"><h2 data-i18n="aiTitle">المساعد الذكي</h2><span class="latin">mkk Ai</span></div>
+            <p class="card-desc" data-i18n="aiDesc">دردشة نصية وصوتية مع مساعد ذكاء اصطناعي، بالعربية والهولندية.</p>
+            <div class="chips">
+              <span class="chip" data-i18n="aiChip1">دردشة نصية</span>
+              <span class="chip" data-i18n="aiChip2">🎙️ دردشة صوتية</span>
+              <span class="chip">العربية · Nederlands</span>
+            </div>
+          </div>
+          <div class="card-foot">
+            <span class="open-btn btn-ai"><span data-i18n="aiBtn">ابدأ الدردشة</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+            </span>
+          </div>
+        </a>
+
+        <!-- ٣: العمل -->
+        <a class="card" data-base="https://mkk-services.vercel.app/" href="https://mkk-services.vercel.app/?lang=ar" target="_blank" rel="noopener">
+          <div class="card-head head-services">
+            <div class="big-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22c4.4 0 7.5-3 7.5-7.3 0-3.2-1.9-5.6-3.4-7.6C14.7 5.3 13.4 3.6 13.2 2c-2.6 1.7-4.2 4-4.4 6.6-.1 1.2.2 2.4.8 3.4-.7-.4-1.3-1-1.7-1.9C6.9 11.3 6 12.9 6 14.7 6 18.7 8.6 22 12 22z"/><path d="M12 22a3.2 3.2 0 0 1-3.2-3.2c0-1.5.9-2.6 1.7-3.7.6-.8 1.2-1.6 1.5-2.6.3 1 .9 1.8 1.5 2.6.8 1.1 1.7 2.2 1.7 3.7A3.2 3.2 0 0 1 12 22z"/></svg>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="card-title"><h2 data-i18n="workTitle">العمل</h2><span class="latin">Mkk Services</span></div>
+            <p class="card-desc" data-i18n="workDesc">صيانة غلايات التدفئة والفحص الأول مع شهادات رسمية، إضافة إلى التركيبات الكهربائية.</p>
+            <div class="chips">
+              <span class="chip" data-i18n="workChip1">صيانة التدفئة</span>
+              <span class="chip" data-i18n="workChip2">التركيبات الكهربائية</span>
+              <span class="chip" data-i18n="workChip3">شهادات رسمية</span>
+              <span class="chip" data-i18n="workChip4">طلب صيانة</span>
+            </div>
+          </div>
+          <div class="card-foot">
+            <span class="open-btn btn-services"><span data-i18n="workBtn">اطلب الخدمة</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+            </span>
+          </div>
+        </a>
+      </main>
+
+      <section class="install">
+        <h2>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>
+          <span data-i18n="installTitle">ثبّت التطبيق على شاشتك الرئيسية</span>
+        </h2>
+        <p data-i18n="installDesc">أضفه إلى شاشة هاتفك ليفتح بضغطة واحدة كأي تطبيق.</p>
+        <div class="install-grid">
+          <div class="install-box">
+            <h3 data-i18n="androidTitle">📱 أندرويد (Chrome)</h3>
+            <ol>
+              <li data-i18n="android1">افتح هذه الصفحة في <b>Chrome</b></li>
+              <li data-i18n="android2">اضغط النقاط الثلاث <b>⋮</b> في الأعلى</li>
+              <li data-i18n="android3">اختر <b>«تثبيت التطبيق»</b> أو «إضافة إلى الشاشة الرئيسية»</li>
+            </ol>
+          </div>
+          <div class="install-box">
+            <h3 data-i18n="iphoneTitle">🍎 آيفون (Safari)</h3>
+            <ol>
+              <li data-i18n="iphone1">افتح هذه الصفحة في <b>Safari</b></li>
+              <li data-i18n="iphone2">اضغط زر المشاركة <b>⬆</b> في الأسفل</li>
+              <li data-i18n="iphone3">اختر <b>«إضافة إلى الشاشة الرئيسية»</b></li>
+            </ol>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <nav class="appbar" id="appbar" aria-label="التنقل السريع">
+      <a class="c-games" data-base="https://games-one-ashen.vercel.app/" href="https://games-one-ashen.vercel.app/?lang=ar" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 7h11a5 5 0 0 1 4.9 6l-.6 2.6a3.4 3.4 0 0 1-5.9 1.6L14.6 16H9.4l-1.3 1.2a3.4 3.4 0 0 1-5.9-1.6L1.6 13A5 5 0 0 1 6.5 7z"/><path d="M7 10.5v3M5.5 12h3"/><circle cx="15.6" cy="10.8" r=".4" fill="currentColor"/><circle cx="18" cy="13.2" r=".4" fill="currentColor"/></svg>
+        <span data-i18n="barGames">ألعاب mkk</span>
+      </a>
+      <a class="c-ai" data-base="https://mkk-ai.vercel.app/" href="https://mkk-ai.vercel.app/?lang=ar" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1.1L3 20l1.1-5.3A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01"/></svg>
+        <span data-i18n="barAi">المساعد الذكي</span>
+      </a>
+      <a class="c-services" data-base="https://mkk-services.vercel.app/" href="https://mkk-services.vercel.app/?lang=ar" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22c4.4 0 7.5-3 7.5-7.3 0-3.2-1.9-5.6-3.4-7.6C14.7 5.3 13.4 3.6 13.2 2c-2.6 1.7-4.2 4-4.4 6.6-.1 1.2.2 2.4.8 3.4-.7-.4-1.3-1-1.7-1.9C6.9 11.3 6 12.9 6 14.7 6 18.7 8.6 22 12 22z"/></svg>
+        <span data-i18n="barWork">العمل</span>
+      </a>
+    </nav>
+
+    <script>
+      (function () {
+        var STR = {
+          ar: {
+            title: "ألعاب mkk · المساعد الذكي · العمل",
+            morning: "صباح الخير", day: "أهلاً بك", evening: "مساء الخير",
+            sub: "اختر من أين تبدأ",
+            themeLabel: "تبديل المظهر الفاتح والداكن",
+            navLabel: "التنقل السريع",
+            gamesTitle: "ألعاب <bdi>mkk</bdi>",
+            gamesDesc: "أربع ألعاب جماعية مع الأصدقاء والعائلة من أي هاتف، بغرف خاصة ورمز دخول.",
+            game1: "برا السالفة", game2: "الغمزة الخفية", game3: "كم تعرفني؟", game4: "اعترافات مجهولة",
+            gamesBtn: "العب الآن",
+            aiTitle: "المساعد الذكي",
+            aiDesc: "دردشة نصية وصوتية مع مساعد ذكاء اصطناعي، بالعربية والهولندية.",
+            aiChip1: "دردشة نصية", aiChip2: "🎙️ دردشة صوتية",
+            aiBtn: "ابدأ الدردشة",
+            workTitle: "العمل",
+            workDesc: "صيانة غلايات التدفئة والفحص الأول مع شهادات رسمية، إضافة إلى التركيبات الكهربائية.",
+            workChip1: "صيانة التدفئة", workChip2: "التركيبات الكهربائية",
+            workChip3: "شهادات رسمية", workChip4: "طلب صيانة",
+            workBtn: "اطلب الخدمة",
+            installTitle: "ثبّت التطبيق على شاشتك الرئيسية",
+            installDesc: "أضفه إلى شاشة هاتفك ليفتح بضغطة واحدة كأي تطبيق.",
+            androidTitle: "📱 أندرويد (Chrome)",
+            android1: "افتح هذه الصفحة في <b>Chrome</b>",
+            android2: "اضغط النقاط الثلاث <b>⋮</b> في الأعلى",
+            android3: "اختر <b>«تثبيت التطبيق»</b> أو «إضافة إلى الشاشة الرئيسية»",
+            iphoneTitle: "🍎 آيفون (Safari)",
+            iphone1: "افتح هذه الصفحة في <b>Safari</b>",
+            iphone2: "اضغط زر المشاركة <b>⬆</b> في الأسفل",
+            iphone3: "اختر <b>«إضافة إلى الشاشة الرئيسية»</b>",
+            barGames: "ألعاب mkk", barAi: "المساعد الذكي", barWork: "العمل"
+          },
+          nl: {
+            title: "mkk Games · De slimme assistent · Werk",
+            morning: "Goedemorgen", day: "Welkom", evening: "Goedenavond",
+            sub: "Kies waar je wilt beginnen",
+            themeLabel: "Schakel tussen licht en donker thema",
+            navLabel: "Snelle navigatie",
+            gamesTitle: "mkk Games",
+            gamesDesc: "Vier groepsspellen om met vrienden en familie te spelen vanaf elke telefoon, met privékamers en een toegangscode.",
+            game1: "Wie is de indringer?", game2: "De verborgen knipoog",
+            game3: "Hoe goed ken je mij?", game4: "Anonieme bekentenissen",
+            gamesBtn: "Speel nu",
+            aiTitle: "De slimme assistent",
+            aiDesc: "Chat via tekst of spraak met een AI-assistent, in het Arabisch en Nederlands.",
+            aiChip1: "Tekstchat", aiChip2: "🎙️ Spraakchat",
+            aiBtn: "Start de chat",
+            workTitle: "Werk",
+            workDesc: "Onderhoud van verwarmingsketels en eerste keuring met officiële attesten, plus elektrische installaties.",
+            workChip1: "Ketelonderhoud", workChip2: "Elektrische installaties",
+            workChip3: "Officiële attesten", workChip4: "Onderhoud aanvragen",
+            workBtn: "Vraag de dienst aan",
+            installTitle: "Installeer de app op je startscherm",
+            installDesc: "Voeg hem toe aan je startscherm om hem met één tik te openen, als een echte app.",
+            androidTitle: "📱 Android (Chrome)",
+            android1: "Open deze pagina in <b>Chrome</b>",
+            android2: "Tik op de drie puntjes <b>⋮</b> bovenaan",
+            android3: "Kies <b>“App installeren”</b> of “Toevoegen aan startscherm”",
+            iphoneTitle: "🍎 iPhone (Safari)",
+            iphone1: "Open deze pagina in <b>Safari</b>",
+            iphone2: "Tik op de deelknop <b>⬆</b> onderaan",
+            iphone3: "Kies <b>“Zet op beginscherm”</b>",
+            barGames: "mkk Games", barAi: "Slimme assistent", barWork: "Werk"
+          }
+        };
+
+        var lang = (navigator.language || "").toLowerCase().indexOf("nl") === 0 ? "nl" : "ar";
+
+        function applyLang(next) {
+          lang = next;
+          var s = STR[lang];
+          var root = document.documentElement;
+          root.setAttribute("lang", lang);
+          root.setAttribute("dir", lang === "ar" ? "rtl" : "ltr");
+          document.title = s.title;
+
+          var h = new Date().getHours();
+          document.getElementById("greeting").textContent =
+            (h >= 5 && h < 12 ? s.morning : h < 18 ? s.day : s.evening) + " 👋";
+
+          var nodes = document.querySelectorAll("[data-i18n]");
+          for (var i = 0; i < nodes.length; i++) {
+            var key = nodes[i].getAttribute("data-i18n");
+            if (s[key]) nodes[i].innerHTML = s[key];
+          }
+
+          document.getElementById("themeBtn").setAttribute("aria-label", s.themeLabel);
+          document.getElementById("appbar").setAttribute("aria-label", s.navLabel);
+          document.getElementById("langAr").setAttribute("aria-pressed", lang === "ar" ? "true" : "false");
+          document.getElementById("langNl").setAttribute("aria-pressed", lang === "nl" ? "true" : "false");
+
+          // مرّر اللغة المختارة إلى المواقع الثلاثة: ?lang=ar أو ?lang=nl
+          var links = document.querySelectorAll("a[data-base]");
+          for (var j = 0; j < links.length; j++) {
+            links[j].href = links[j].getAttribute("data-base") + "?lang=" + lang;
+          }
+        }
+
+        document.getElementById("langAr").addEventListener("click", function () { applyLang("ar"); });
+        document.getElementById("langNl").addEventListener("click", function () { applyLang("nl"); });
+        applyLang(lang);
+
+        var btn = document.getElementById("themeBtn");
+        btn.addEventListener("click", function () {
+          var root = document.documentElement;
+          var current = root.getAttribute("data-theme");
+          if (!current) {
+            current = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+          }
+          root.setAttribute("data-theme", current === "dark" ? "light" : "dark");
+        });
+      })();
+    </script>
+  </body>
+</html>
