@@ -196,6 +196,17 @@
       .install-box ol { margin: 0; padding-inline-start: 20px; color: var(--muted); font-size: 14.5px; }
       .install-box li { margin: 4px 0; }
       .install-box b { color: var(--ink); font-weight: 600; }
+      .install-banner { margin-top:34px; border-radius:32px; padding:28px 24px; color:#fff; background:linear-gradient(135deg,#4c1d95,#7c3aed 45%,#0891b2); box-shadow:0 18px 44px rgba(76,29,149,.35); text-align:center; position:relative; overflow:hidden; }
+      .install-banner::before{content:"";position:absolute;inset:-40% -10% auto;height:70%;background:radial-gradient(closest-side,rgba(251,191,36,.45),transparent);pointer-events:none}
+      .install-banner h2{margin:0;font-size:23px;font-weight:900;position:relative}
+      .install-banner p{margin:8px auto 0;max-width:520px;color:rgba(255,255,255,.88);font-size:15.5px;position:relative}
+      .install-btn{margin-top:18px;border:0;cursor:pointer;font:inherit;font-weight:900;font-size:17px;color:#4c1d95;background:linear-gradient(180deg,#fde68a,#fbbf24);padding:15px 34px;border-radius:999px;box-shadow:0 10px 26px rgba(251,191,36,.45);position:relative;animation:mkPulse 1.8s ease-in-out infinite}
+      .install-btn:active{transform:scale(.97)}
+      @keyframes mkPulse{0%,100%{box-shadow:0 10px 26px rgba(251,191,36,.45)}50%{box-shadow:0 10px 38px rgba(251,191,36,.85)}}
+      .install-steps{margin:18px auto 0;max-width:520px;text-align:start;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:18px;padding:14px 20px;position:relative}
+      .install-steps ol{margin:0;padding-inline-start:20px}
+      .install-steps li{margin:5px 0}
+      [hidden]{display:none!important}
 
       /* ---------- mobile app bar ---------- */
       .appbar {
@@ -472,29 +483,16 @@
         </a>
       </main>
 
-      <section class="install">
-        <h2>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>
-          <span data-i18n="installTitle">ثبّت التطبيق على شاشتك الرئيسية</span>
-        </h2>
-        <p data-i18n="installDesc">أضفه إلى شاشة هاتفك ليفتح بضغطة واحدة كأي تطبيق.</p>
-        <div class="install-grid">
-          <div class="install-box">
-            <h3 data-i18n="androidTitle">📱 أندرويد (Chrome)</h3>
-            <ol>
-              <li data-i18n="android1">افتح هذه الصفحة في <b>Chrome</b></li>
-              <li data-i18n="android2">اضغط النقاط الثلاث <b>⋮</b> في الأعلى</li>
-              <li data-i18n="android3">اختر <b>«تثبيت التطبيق»</b> أو «إضافة إلى الشاشة الرئيسية»</li>
-            </ol>
-          </div>
-          <div class="install-box">
-            <h3 data-i18n="iphoneTitle">🍎 آيفون (Safari)</h3>
-            <ol>
-              <li data-i18n="iphone1">افتح هذه الصفحة في <b>Safari</b></li>
-              <li data-i18n="iphone2">اضغط زر المشاركة <b>⬆</b> في الأسفل</li>
-              <li data-i18n="iphone3">اختر <b>«إضافة إلى الشاشة الرئيسية»</b></li>
-            </ol>
-          </div>
+      <section class="install-banner" id="installBanner">
+        <h2 data-i18n="installTitle">📲 ثبّت تطبيق mkk على شاشتك الرئيسية</h2>
+        <p data-i18n="installDesc">ثبّت هذا الموقع كتطبيق على هاتفك لاستخدامه بسهولة وبضغطة واحدة، دون بحث في المتاجر.</p>
+        <button type="button" class="install-btn" id="installBtn" data-i18n="installBtn">اضغط هنا للتثبيت</button>
+        <div class="install-steps" id="installSteps" hidden>
+          <ol>
+            <li data-i18n="step1">اضغط النقاط الثلاث <b>⋮</b> في أعلى المتصفح، أو زر المشاركة <b>⬆</b> في آيفون</li>
+            <li data-i18n="step2">اختر <b>«تثبيت التطبيق»</b> أو <b>«إضافة إلى الشاشة الرئيسية»</b></li>
+            <li data-i18n="step3">اضغط <b>«تثبيت»</b>، وستظهر أيقونة mkk على شاشتك</li>
+          </ol>
         </div>
       </section>
     </div>
@@ -536,16 +534,12 @@
             workChip1: "صيانة التدفئة", workChip2: "التركيبات الكهربائية",
             workChip3: "شهادات رسمية", workChip4: "طلب صيانة",
             workBtn: "اطلب الخدمة",
-            installTitle: "ثبّت التطبيق على شاشتك الرئيسية",
-            installDesc: "أضفه إلى شاشة هاتفك ليفتح بضغطة واحدة كأي تطبيق.",
-            androidTitle: "📱 أندرويد (Chrome)",
-            android1: "افتح هذه الصفحة في <b>Chrome</b>",
-            android2: "اضغط النقاط الثلاث <b>⋮</b> في الأعلى",
-            android3: "اختر <b>«تثبيت التطبيق»</b> أو «إضافة إلى الشاشة الرئيسية»",
-            iphoneTitle: "🍎 آيفون (Safari)",
-            iphone1: "افتح هذه الصفحة في <b>Safari</b>",
-            iphone2: "اضغط زر المشاركة <b>⬆</b> في الأسفل",
-            iphone3: "اختر <b>«إضافة إلى الشاشة الرئيسية»</b>",
+            installTitle: "📲 ثبّت تطبيق mkk على شاشتك الرئيسية",
+            installDesc: "ثبّت هذا الموقع كتطبيق على هاتفك لاستخدامه بسهولة وبضغطة واحدة، دون بحث في المتاجر.",
+            installBtn: "اضغط هنا للتثبيت",
+            step1: "اضغط النقاط الثلاث <b>⋮</b> في أعلى المتصفح، أو زر المشاركة <b>⬆</b> في آيفون",
+            step2: "اختر <b>«تثبيت التطبيق»</b> أو <b>«إضافة إلى الشاشة الرئيسية»</b>",
+            step3: "اضغط <b>«تثبيت»</b>، وستظهر أيقونة mkk على شاشتك",
             barGames: "ألعاب mkk", barAi: "المساعد الذكي", barWork: "العمل"
           },
           nl: {
@@ -568,16 +562,12 @@
             workChip1: "Ketelonderhoud", workChip2: "Elektrische installaties",
             workChip3: "Officiële attesten", workChip4: "Onderhoud aanvragen",
             workBtn: "Vraag de dienst aan",
-            installTitle: "Installeer de app op je startscherm",
-            installDesc: "Voeg hem toe aan je startscherm om hem met één tik te openen, als een echte app.",
-            androidTitle: "📱 Android (Chrome)",
-            android1: "Open deze pagina in <b>Chrome</b>",
-            android2: "Tik op de drie puntjes <b>⋮</b> bovenaan",
-            android3: "Kies <b>“App installeren”</b> of “Toevoegen aan startscherm”",
-            iphoneTitle: "🍎 iPhone (Safari)",
-            iphone1: "Open deze pagina in <b>Safari</b>",
-            iphone2: "Tik op de deelknop <b>⬆</b> onderaan",
-            iphone3: "Kies <b>“Zet op beginscherm”</b>",
+            installTitle: "📲 Installeer de mkk-app op je startscherm",
+            installDesc: "Installeer deze site als app op je telefoon om hem makkelijk met één tik te gebruiken, zonder te zoeken in appwinkels.",
+            installBtn: "Tik hier om te installeren",
+            step1: "Tik op de drie puntjes <b>⋮</b> bovenaan in je browser, of op de deelknop <b>⬆</b> op iPhone",
+            step2: "Kies <b>“App installeren”</b> of <b>“Toevoegen aan startscherm”</b>",
+            step3: "Tik op <b>“Installeren”</b> en het mkk-icoon verschijnt op je startscherm",
             barGames: "mkk Games", barAi: "Slimme assistent", barWork: "Werk"
           }
         };
@@ -626,6 +616,27 @@
             current = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
           }
           root.setAttribute("data-theme", current === "dark" ? "light" : "dark");
+        });
+
+        // تثبيت الموقع كتطبيق: نافذة التثبيت إن توفرت، وإلا خطوات قصيرة
+        var banner = document.getElementById("installBanner");
+        var installBtn = document.getElementById("installBtn");
+        var steps = document.getElementById("installSteps");
+        var deferredPrompt = null;
+        var installed = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+        if (installed) banner.hidden = true;
+        window.addEventListener("beforeinstallprompt", function (e) {
+          e.preventDefault();
+          deferredPrompt = e;
+        });
+        window.addEventListener("appinstalled", function () { banner.hidden = true; deferredPrompt = null; });
+        installBtn.addEventListener("click", function () {
+          if (deferredPrompt) {
+            deferredPrompt.prompt();
+            deferredPrompt.userChoice.then(function () { deferredPrompt = null; });
+          } else {
+            steps.hidden = !steps.hidden;
+          }
         });
       })();
     </script>
