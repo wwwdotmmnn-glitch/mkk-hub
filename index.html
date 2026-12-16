@@ -181,31 +181,6 @@
       .btn-ai       { background: linear-gradient(135deg, #0284c7, #14b8a6); }
       .btn-services { background: linear-gradient(135deg, #ea580c, #f59e0b); }
 
-      /* ---------- install ---------- */
-      .install {
-        margin-top: 34px; background: var(--surface); border: 1.5px solid var(--line);
-        border-radius: 32px; padding: 26px 24px; box-shadow: var(--shadow);
-      }
-      .install h2 { margin: 0; font-size: 20px; font-weight: 800; display: flex; align-items: center; gap: 10px; }
-      .install h2 svg { width: 24px; height: 24px; flex: none; }
-      .install > p { margin: 8px 0 0; color: var(--muted); font-size: 15px; }
-      .install-grid { display: grid; grid-template-columns: 1fr; gap: 16px; margin-top: 18px; }
-      @media (min-width: 700px) { .install-grid { grid-template-columns: 1fr 1fr; } }
-      .install-box { background: var(--chip); border-radius: 18px; padding: 16px 18px; }
-      .install-box h3 { margin: 0 0 8px; font-size: 15.5px; font-weight: 700; }
-      .install-box ol { margin: 0; padding-inline-start: 20px; color: var(--muted); font-size: 14.5px; }
-      .install-box li { margin: 4px 0; }
-      .install-box b { color: var(--ink); font-weight: 600; }
-      .install-banner { margin-top:34px; border-radius:32px; padding:28px 24px; color:#fff; background:linear-gradient(135deg,#4c1d95,#7c3aed 45%,#0891b2); box-shadow:0 18px 44px rgba(76,29,149,.35); text-align:center; position:relative; overflow:hidden; }
-      .install-banner::before{content:"";position:absolute;inset:-40% -10% auto;height:70%;background:radial-gradient(closest-side,rgba(251,191,36,.45),transparent);pointer-events:none}
-      .install-banner h2{margin:0;font-size:23px;font-weight:900;position:relative}
-      .install-banner p{margin:8px auto 0;max-width:520px;color:rgba(255,255,255,.88);font-size:15.5px;position:relative}
-      .install-btn{margin-top:18px;border:0;cursor:pointer;font:inherit;font-weight:900;font-size:17px;color:#4c1d95;background:linear-gradient(180deg,#fde68a,#fbbf24);padding:15px 34px;border-radius:999px;box-shadow:0 10px 26px rgba(251,191,36,.45);position:relative;animation:mkPulse 1.8s ease-in-out infinite}
-      .install-btn:active{transform:scale(.97)}
-      @keyframes mkPulse{0%,100%{box-shadow:0 10px 26px rgba(251,191,36,.45)}50%{box-shadow:0 10px 38px rgba(251,191,36,.85)}}
-      .install-steps{margin:18px auto 0;max-width:520px;text-align:start;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:18px;padding:14px 20px;position:relative}
-      .install-steps ol{margin:0;padding-inline-start:20px}
-      .install-steps li{margin:5px 0}
 
       .apk-download{margin-top:22px;border-radius:32px;padding:28px 24px;background:var(--surface);border:1.5px solid var(--line);box-shadow:var(--shadow);text-align:center}
       .apk-download h2{margin:0;font-size:23px;font-weight:900}
@@ -493,18 +468,6 @@
         </a>
       </main>
 
-      <section class="install-banner" id="installBanner">
-        <h2 data-i18n="installTitle">📲 ثبّت تطبيق mkk على شاشتك الرئيسية</h2>
-        <p data-i18n="installDesc">ثبّت هذا الموقع كتطبيق على هاتفك لاستخدامه بسهولة وبضغطة واحدة، دون بحث في المتاجر.</p>
-        <button type="button" class="install-btn" id="installBtn" data-i18n="installBtn">اضغط هنا للتثبيت</button>
-        <div class="install-steps" id="installSteps" hidden>
-          <ol>
-            <li data-i18n="step1">اضغط النقاط الثلاث <b>⋮</b> في أعلى المتصفح، أو زر المشاركة <b>⬆</b> في آيفون</li>
-            <li data-i18n="step2">اختر <b>«تثبيت التطبيق»</b> أو <b>«إضافة إلى الشاشة الرئيسية»</b></li>
-            <li data-i18n="step3">اضغط <b>«تثبيت»</b>، وستظهر أيقونة mkk على شاشتك</li>
-          </ol>
-        </div>
-      </section>
 
       <section class="apk-download" id="apkDownload">
         <h2 data-i18n="apkTitle">⬇️ حمّل تطبيق mkk الرئيسي</h2>
@@ -553,12 +516,6 @@
             workChip1: "صيانة التدفئة", workChip2: "التركيبات الكهربائية",
             workChip3: "شهادات رسمية", workChip4: "طلب صيانة",
             workBtn: "اطلب الخدمة",
-            installTitle: "📲 ثبّت تطبيق mkk على شاشتك الرئيسية",
-            installDesc: "ثبّت هذا الموقع كتطبيق على هاتفك لاستخدامه بسهولة وبضغطة واحدة، دون بحث في المتاجر.",
-            installBtn: "اضغط هنا للتثبيت",
-            step1: "اضغط النقاط الثلاث <b>⋮</b> في أعلى المتصفح، أو زر المشاركة <b>⬆</b> في آيفون",
-            step2: "اختر <b>«تثبيت التطبيق»</b> أو <b>«إضافة إلى الشاشة الرئيسية»</b>",
-            step3: "اضغط <b>«تثبيت»</b>، وستظهر أيقونة mkk على شاشتك",
             apkTitle: "⬇️ حمّل تطبيق mkk الرئيسي",
             apkDesc: "تطبيق واحد على شاشتك، ومن داخله تفتح ألعاب mkk والمساعد الذكي mkk Ai والعمل، كلها كتطبيق واحد.",
             apkMainBtn: "حمّل تطبيق mkk الرئيسي", apkMainSize: "أندرويد · 42KB",
@@ -585,12 +542,6 @@
             workChip1: "Ketelonderhoud", workChip2: "Elektrische installaties",
             workChip3: "Officiële attesten", workChip4: "Onderhoud aanvragen",
             workBtn: "Vraag de dienst aan",
-            installTitle: "📲 Installeer de mkk-app op je startscherm",
-            installDesc: "Installeer deze site als app op je telefoon om hem makkelijk met één tik te gebruiken, zonder te zoeken in appwinkels.",
-            installBtn: "Tik hier om te installeren",
-            step1: "Tik op de drie puntjes <b>⋮</b> bovenaan in je browser, of op de deelknop <b>⬆</b> op iPhone",
-            step2: "Kies <b>“App installeren”</b> of <b>“Toevoegen aan startscherm”</b>",
-            step3: "Tik op <b>“Installeren”</b> en het mkk-icoon verschijnt op je startscherm",
             apkTitle: "⬇️ Download de hoofd-app van mkk",
             apkDesc: "Eén app op je startscherm, van waaruit mkk Games, de slimme assistent mkk Ai en Werk openen, allemaal als één app.",
             apkMainBtn: "Download de hoofd-app van mkk", apkMainSize: "Android · 42KB",
@@ -645,26 +596,6 @@
           root.setAttribute("data-theme", current === "dark" ? "light" : "dark");
         });
 
-        // تثبيت الموقع كتطبيق: نافذة التثبيت إن توفرت، وإلا خطوات قصيرة
-        var banner = document.getElementById("installBanner");
-        var installBtn = document.getElementById("installBtn");
-        var steps = document.getElementById("installSteps");
-        var deferredPrompt = null;
-        var installed = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
-        if (installed) banner.hidden = true;
-        window.addEventListener("beforeinstallprompt", function (e) {
-          e.preventDefault();
-          deferredPrompt = e;
-        });
-        window.addEventListener("appinstalled", function () { banner.hidden = true; deferredPrompt = null; });
-        installBtn.addEventListener("click", function () {
-          if (deferredPrompt) {
-            deferredPrompt.prompt();
-            deferredPrompt.userChoice.then(function () { deferredPrompt = null; });
-          } else {
-            steps.hidden = !steps.hidden;
-          }
-        });
       })();
     </script>
 
