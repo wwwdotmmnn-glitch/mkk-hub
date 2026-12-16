@@ -699,6 +699,28 @@
         var frames = {};   // إطار لكل موقع يبقى حياً حتى لا تضيع اللعبة أو الدردشة عند التنقل
         var current = null;
         var pushed = false;
+        var playerName = null;
+        try { playerName = localStorage.getItem("mkk_player_name") || null; } catch (e) {}
+        function cleanPlayerName(v) {
+          v = String(v || "").replace(/[\u0000-\u001f\u007f]/g, " ").replace(/\s+/g, " ").trim().slice(0, 40);
+          return v || null;
+        }
+        playerName = cleanPlayerName(playerName);
+        function sendNameToAi() {
+          if (frames.ai && frames.ai.contentWindow) {
+            try { frames.ai.contentWindow.postMessage({ type: "mkk-player-name", name: playerName }, "https://mkk-ai.vercel.app"); } catch (e) {}
+          }
+        }
+        window.addEventListener("message", function (e) {
+          if (e.origin !== "https://games-one-ashen.vercel.app") return;
+          if (!e.data || e.data.type !== "mkk-player-name") return;
+          playerName = cleanPlayerName(e.data.name);
+          try {
+            if (playerName) localStorage.setItem("mkk_player_name", playerName);
+            else localStorage.removeItem("mkk_player_name");
+          } catch (err) {}
+          sendNameToAi();
+        });
 
         function titleFor(key) {
           var s = window.__mkkStr ? window.__mkkStr() : {};
@@ -715,11 +737,13 @@
             f.setAttribute("allowfullscreen", "");
             f.src = base + "?lang=" + (window.__mkkLang ? window.__mkkLang() : "ar")
               // كسر ذاكرة لإطار المساعد حتى لا تبقى صفحة رفض الاتصال المخزنة
-              + (key === "ai" ? "&v=" + Date.now() : "");
+              + (key === "ai" ? "&v=" + Date.now() + (playerName ? "&player=" + encodeURIComponent(playerName) : "") : "");
+            if (key === "ai") f.addEventListener("load", sendNameToAi);
             frames[key] = f;
             framesBox.appendChild(f);
           }
           for (var k in frames) frames[k].hidden = k !== key;
+          if (key === "ai") sendNameToAi();
           current = key;
           titleEl.textContent = titleFor(key);
           viewer.hidden = false;
