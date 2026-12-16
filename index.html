@@ -200,6 +200,43 @@
       .install-ic svg{width:20px;height:20px}
       [hidden]{display:none!important}
 
+
+      /* ---------- internal viewer: the three sites open inside the installed app ---------- */
+      .viewer {
+        position: fixed; inset: 0; z-index: 30; display: flex; flex-direction: column;
+        background: var(--bg);
+      }
+      .viewer[hidden] { display: none; }
+      .viewer-head {
+        flex: none; display: flex; align-items: center; gap: 12px;
+        padding: calc(10px + env(safe-area-inset-top, 0px)) 14px 10px;
+        background: var(--bar); backdrop-filter: blur(14px);
+        border-bottom: 1px solid var(--line);
+      }
+      .viewer-back {
+        display: inline-flex; align-items: center; gap: 8px; flex: none;
+        border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+        font: inherit; font-size: 14.5px; font-weight: 800; cursor: pointer;
+        padding: 9px 16px; border-radius: 999px; min-height: 42px;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .viewer-back:active { transform: scale(.97); }
+      .viewer-back svg { width: 17px; height: 17px; }
+      html[dir="ltr"] .viewer-back svg { transform: scaleX(-1); }
+      .viewer-title { margin: 0; font-size: 17px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .viewer-frames { position: relative; flex: 1; min-height: 0; }
+      .viewer-frames iframe {
+        position: absolute; inset: 0; width: 100%; height: 100%;
+        border: 0; background: var(--bg);
+      }
+      .viewer-frames iframe[hidden] { display: none; }
+      @media (max-width: 819px) {
+        /* keep the bottom app bar reachable while a site is open inside */
+        .viewer { bottom: calc(66px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
+        .appbar { z-index: 40; }
+      }
+      body.viewer-open { overflow: hidden; }
+
       /* ---------- mobile app bar ---------- */
       .appbar {
         position: fixed; inset-inline: 0; bottom: 0; z-index: 20;
@@ -251,7 +288,7 @@
 
       <main class="cards">
         <!-- ١: الألعاب -->
-        <a class="card card-games" data-base="https://games-one-ashen.vercel.app/" href="https://games-one-ashen.vercel.app/?lang=ar" target="_blank" rel="noopener">
+        <a class="card card-games" data-view="games" data-base="https://games-one-ashen.vercel.app/" href="https://games-one-ashen.vercel.app/?lang=ar">
           <div class="card-head head-games" aria-hidden="true">
             <div class="scene">
               <svg viewBox="0 0 420 210" preserveAspectRatio="xMidYMid slice" focusable="false" aria-hidden="true">
@@ -325,7 +362,7 @@
         </a>
 
         <!-- ٢: المساعد الذكي -->
-        <a class="card card-ai" data-base="https://mkk-ai.vercel.app/" href="https://mkk-ai.vercel.app/?lang=ar" target="_blank" rel="noopener">
+        <a class="card card-ai" data-view="ai" data-base="https://mkk-ai.vercel.app/" href="https://mkk-ai.vercel.app/?lang=ar">
           <div class="card-head head-ai" aria-hidden="true">
             <div class="scene">
               <svg viewBox="0 0 420 210" preserveAspectRatio="xMidYMid slice" focusable="false" aria-hidden="true">
@@ -403,7 +440,7 @@
         </a>
 
         <!-- ٣: العمل -->
-        <a class="card card-services" data-base="https://mkk-services.vercel.app/" href="https://mkk-services.vercel.app/?lang=ar" target="_blank" rel="noopener">
+        <a class="card card-services" data-view="work" data-base="https://mkk-services.vercel.app/" href="https://mkk-services.vercel.app/?lang=ar">
           <div class="card-head head-services" aria-hidden="true">
             <div class="scene">
               <svg viewBox="0 0 420 210" preserveAspectRatio="xMidYMid slice" focusable="false" aria-hidden="true">
@@ -489,16 +526,28 @@
       </section>
     </div>
 
+
+    <section class="viewer" id="viewer" hidden aria-label="mkk">
+      <div class="viewer-head">
+        <button type="button" class="viewer-back" id="viewerBack">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+          <span data-i18n="backHome">رجوع للرئيسية</span>
+        </button>
+        <h2 class="viewer-title" id="viewerTitle"></h2>
+      </div>
+      <div class="viewer-frames" id="viewerFrames"></div>
+    </section>
+
     <nav class="appbar" id="appbar" aria-label="التنقل السريع">
-      <a class="c-games" data-base="https://games-one-ashen.vercel.app/" href="https://games-one-ashen.vercel.app/?lang=ar" target="_blank" rel="noopener">
+      <a class="c-games" data-view="games" data-base="https://games-one-ashen.vercel.app/" href="https://games-one-ashen.vercel.app/?lang=ar">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 7h11a5 5 0 0 1 4.9 6l-.6 2.6a3.4 3.4 0 0 1-5.9 1.6L14.6 16H9.4l-1.3 1.2a3.4 3.4 0 0 1-5.9-1.6L1.6 13A5 5 0 0 1 6.5 7z"/><path d="M7 10.5v3M5.5 12h3"/><circle cx="15.6" cy="10.8" r=".4" fill="currentColor"/><circle cx="18" cy="13.2" r=".4" fill="currentColor"/></svg>
         <span data-i18n="barGames">ألعاب mkk</span>
       </a>
-      <a class="c-ai" data-base="https://mkk-ai.vercel.app/" href="https://mkk-ai.vercel.app/?lang=ar" target="_blank" rel="noopener">
+      <a class="c-ai" data-view="ai" data-base="https://mkk-ai.vercel.app/" href="https://mkk-ai.vercel.app/?lang=ar">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1.1L3 20l1.1-5.3A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01"/></svg>
         <span data-i18n="barAi">المساعد الذكي</span>
       </a>
-      <a class="c-services" data-base="https://mkk-services.vercel.app/" href="https://mkk-services.vercel.app/?lang=ar" target="_blank" rel="noopener">
+      <a class="c-services" data-view="work" data-base="https://mkk-services.vercel.app/" href="https://mkk-services.vercel.app/?lang=ar">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22c4.4 0 7.5-3 7.5-7.3 0-3.2-1.9-5.6-3.4-7.6C14.7 5.3 13.4 3.6 13.2 2c-2.6 1.7-4.2 4-4.4 6.6-.1 1.2.2 2.4.8 3.4-.7-.4-1.3-1-1.7-1.9C6.9 11.3 6 12.9 6 14.7 6 18.7 8.6 22 12 22z"/></svg>
         <span data-i18n="barWork">العمل</span>
       </a>
@@ -531,7 +580,8 @@
             installBtn: "اضغط هنا للتثبيت", installSize: "أندرويد وآيفون",
             installStep1: "أندرويد: اضغط النقاط الثلاث ⋮ في المتصفح، ثم «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».",
             installStep2: "آيفون: افتح الموقع في سفاري، اضغط زر المشاركة ⬆، ثم «إضافة إلى الشاشة الرئيسية» ثم «إضافة».",
-            barGames: "ألعاب mkk", barAi: "المساعد الذكي", barWork: "العمل"
+            barGames: "ألعاب mkk", barAi: "المساعد الذكي", barWork: "العمل",
+            backHome: "رجوع للرئيسية"
           },
           nl: {
             title: "mkk Games · De slimme assistent · Werk",
@@ -558,7 +608,8 @@
             installBtn: "Tik hier om te installeren", installSize: "Android en iPhone",
             installStep1: "Android: tik op de drie puntjes ⋮ in de browser en dan op “App installeren” of “Toevoegen aan startscherm”.",
             installStep2: "iPhone: open de site in Safari, tik op de deelknop ⬆, dan op “Zet op beginscherm” en “Voeg toe”.",
-            barGames: "mkk Games", barAi: "Slimme assistent", barWork: "Werk"
+            barGames: "mkk Games", barAi: "Slimme assistent", barWork: "Werk",
+            backHome: "Terug naar start"
           }
         };
 
@@ -597,6 +648,8 @@
         document.getElementById("langAr").addEventListener("click", function () { applyLang("ar"); });
         document.getElementById("langNl").addEventListener("click", function () { applyLang("nl"); });
         applyLang(lang);
+        window.__mkkLang = function () { return lang; };
+        window.__mkkStr = function () { return STR[lang]; };
 
         var btn = document.getElementById("themeBtn");
         btn.addEventListener("click", function () {
@@ -634,6 +687,77 @@
         if (window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone) {
           document.getElementById("installSection").hidden = true;
         }
+      })();
+    </script>
+
+    <script>
+      // فتح الألعاب والمساعد الذكي والعمل داخل التطبيق المثبت نفسه، دون خروج للمتصفح
+      (function () {
+        var viewer = document.getElementById("viewer");
+        var framesBox = document.getElementById("viewerFrames");
+        var titleEl = document.getElementById("viewerTitle");
+        var frames = {};   // إطار لكل موقع يبقى حياً حتى لا تضيع اللعبة أو الدردشة عند التنقل
+        var current = null;
+        var pushed = false;
+
+        function titleFor(key) {
+          var s = window.__mkkStr ? window.__mkkStr() : {};
+          return key === "games" ? (s.barGames || "ألعاب mkk")
+               : key === "ai" ? (s.barAi || "المساعد الذكي")
+               : (s.barWork || "العمل");
+        }
+
+        function openView(key, base) {
+          if (!frames[key]) {
+            var f = document.createElement("iframe");
+            f.title = titleFor(key);
+            f.setAttribute("allow", "microphone; camera; autoplay; clipboard-write; fullscreen");
+            f.setAttribute("allowfullscreen", "");
+            f.src = base + "?lang=" + (window.__mkkLang ? window.__mkkLang() : "ar");
+            frames[key] = f;
+            framesBox.appendChild(f);
+          }
+          for (var k in frames) frames[k].hidden = k !== key;
+          current = key;
+          titleEl.textContent = titleFor(key);
+          viewer.hidden = false;
+          document.body.classList.add("viewer-open");
+          if (!pushed) {
+            history.pushState({ mkkView: key }, "");
+            pushed = true;
+          } else {
+            history.replaceState({ mkkView: key }, "");
+          }
+        }
+
+        function closeView() {
+          viewer.hidden = true;
+          document.body.classList.remove("viewer-open");
+          current = null;
+          pushed = false;
+        }
+
+        var links = document.querySelectorAll("a[data-view]");
+        for (var i = 0; i < links.length; i++) {
+          links[i].addEventListener("click", function (e) {
+            // نقرة عادية فقط: تبقى داخل التطبيق. نقرة بمفتاح تحكم على الحاسوب تتصرف كالمعتاد
+            if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+            e.preventDefault();
+            openView(this.getAttribute("data-view"), this.getAttribute("data-base"));
+          });
+        }
+
+        document.getElementById("viewerBack").addEventListener("click", function () {
+          if (pushed) history.back(); else closeView();
+        });
+        window.addEventListener("popstate", function () {
+          if (!viewer.hidden) closeView();
+        });
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape" && !viewer.hidden) {
+            if (pushed) history.back(); else closeView();
+          }
+        });
       })();
     </script>
   </body>
