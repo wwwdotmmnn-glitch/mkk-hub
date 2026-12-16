@@ -196,6 +196,8 @@
       .apk-note{margin:16px auto 0;max-width:560px;color:var(--muted);font-size:14px}
       .opt-steps{margin:12px 0 0;padding-inline-start:22px;color:var(--muted);font-size:14.5px;line-height:1.9}
       .apk-btn-pwa{background:linear-gradient(135deg,#f59e0b,#f97316)}
+      .install-ic{display:inline-grid;place-items:center;width:34px;height:34px;margin-inline-end:10px;vertical-align:middle;border-radius:50%;background:rgba(255,255,255,.24);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.45)}
+      .install-ic svg{width:20px;height:20px}
       [hidden]{display:none!important}
 
       /* ---------- mobile app bar ---------- */
@@ -476,9 +478,9 @@
 
       <section class="apk-download" id="installSection">
         <h2 data-i18n="installTitle">📲 ثبّت تطبيق mkk على شاشتك الرئيسية</h2>
-        <p data-i18n="installDesc">تثبيت مباشر وسهل دون أي تحذير: يفتح mkk بملء الشاشة كتطبيق، دون شريط متصفح، ومن داخله الألعاب والمساعد الذكي والعمل. يعمل على أندرويد وآيفون.</p>
+        <p data-i18n="installDesc">ثبّته على شاشتك الرئيسية لكي يسهل عليك الاستخدام، وتصل إلى ألعاب mkk والمساعد الذكي والعمل بضغطة واحدة في أي وقت.</p>
         <div class="apk-btns">
-          <button type="button" class="apk-btn apk-btn-pwa" id="pwaInstallBtn"><span data-i18n="installBtn">اضغط هنا للتثبيت</span><small data-i18n="installSize">أندرويد وآيفون · دون تحذير</small></button>
+          <button type="button" class="apk-btn apk-btn-pwa" id="pwaInstallBtn"><span class="install-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11"/><path d="m7 10 5 5 5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span><span data-i18n="installBtn">اضغط هنا للتثبيت</span><small data-i18n="installSize">أندرويد وآيفون</small></button>
         </div>
         <ol class="opt-steps" id="installSteps" hidden>
           <li data-i18n="installStep1">أندرويد: اضغط النقاط الثلاث ⋮ في المتصفح، ثم «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».</li>
@@ -525,8 +527,8 @@
             workChip3: "شهادات رسمية", workChip4: "طلب صيانة",
             workBtn: "اطلب الخدمة",
             installTitle: "📲 ثبّت تطبيق mkk على شاشتك الرئيسية",
-            installDesc: "تثبيت مباشر وسهل دون أي تحذير: يفتح mkk بملء الشاشة كتطبيق، دون شريط متصفح، ومن داخله الألعاب والمساعد الذكي والعمل. يعمل على أندرويد وآيفون.",
-            installBtn: "اضغط هنا للتثبيت", installSize: "أندرويد وآيفون · دون تحذير",
+            installDesc: "ثبّته على شاشتك الرئيسية لكي يسهل عليك الاستخدام، وتصل إلى ألعاب mkk والمساعد الذكي والعمل بضغطة واحدة في أي وقت.",
+            installBtn: "اضغط هنا للتثبيت", installSize: "أندرويد وآيفون",
             installStep1: "أندرويد: اضغط النقاط الثلاث ⋮ في المتصفح، ثم «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».",
             installStep2: "آيفون: افتح الموقع في سفاري، اضغط زر المشاركة ⬆، ثم «إضافة إلى الشاشة الرئيسية» ثم «إضافة».",
             barGames: "ألعاب mkk", barAi: "المساعد الذكي", barWork: "العمل"
@@ -552,8 +554,8 @@
             workChip3: "Officiële attesten", workChip4: "Onderhoud aanvragen",
             workBtn: "Vraag de dienst aan",
             installTitle: "📲 Installeer de mkk-app op je startscherm",
-            installDesc: "Direct en eenvoudig installeren zonder waarschuwing: mkk opent schermvullend als app, zonder browserbalk, met games, de slimme assistent en werk erin. Werkt op Android en iPhone.",
-            installBtn: "Tik hier om te installeren", installSize: "Android en iPhone · geen waarschuwing",
+            installDesc: "Zet hem op je startscherm zodat hij makkelijk te gebruiken is, en open mkk Games, de slimme assistent en Werk met één tik, wanneer je wilt.",
+            installBtn: "Tik hier om te installeren", installSize: "Android en iPhone",
             installStep1: "Android: tik op de drie puntjes ⋮ in de browser en dan op “App installeren” of “Toevoegen aan startscherm”.",
             installStep2: "iPhone: open de site in Safari, tik op de deelknop ⬆, dan op “Zet op beginscherm” en “Voeg toe”.",
             barGames: "mkk Games", barAi: "Slimme assistent", barWork: "Werk"
@@ -610,7 +612,7 @@
     </script>
 
     <script>
-      // تثبيت مباشر للصفحة الرئيسية كتطبيق ملء الشاشة، دون تحذير
+      // تثبيت الصفحة الرئيسية كتطبيق ملء الشاشة
       (function () {
         var deferredInstall = null;
         var btn = document.getElementById("pwaInstallBtn");
