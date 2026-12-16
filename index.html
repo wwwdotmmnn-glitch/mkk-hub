@@ -713,7 +713,9 @@
             f.title = titleFor(key);
             f.setAttribute("allow", "microphone; camera; autoplay; clipboard-write; fullscreen");
             f.setAttribute("allowfullscreen", "");
-            f.src = base + "?lang=" + (window.__mkkLang ? window.__mkkLang() : "ar");
+            f.src = base + "?lang=" + (window.__mkkLang ? window.__mkkLang() : "ar")
+              // كسر ذاكرة لإطار المساعد حتى لا تبقى صفحة رفض الاتصال المخزنة
+              + (key === "ai" ? "&v=" + Date.now() : "");
             frames[key] = f;
             framesBox.appendChild(f);
           }
