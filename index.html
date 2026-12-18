@@ -23,7 +23,6 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <link rel="icon" href="data:," />
     <title>ألعاب mkk · المساعد الذكي · العمل</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -733,7 +732,7 @@
           if (!frames[key]) {
             var f = document.createElement("iframe");
             f.title = titleFor(key);
-            f.setAttribute("allow", "microphone; camera; autoplay; clipboard-write; fullscreen");
+            f.setAttribute("allow", "microphone; camera; autoplay; clipboard-write; fullscreen; screen-wake-lock");
             f.setAttribute("allowfullscreen", "");
             f.src = base + "?lang=" + (window.__mkkLang ? window.__mkkLang() : "ar")
               // كسر ذاكرة لإطار المساعد حتى لا تبقى صفحة رفض الاتصال المخزنة
