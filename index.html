@@ -707,7 +707,8 @@
         playerName = cleanPlayerName(playerName);
         function sendNameToAi() {
           if (frames.ai && frames.ai.contentWindow) {
-            try { frames.ai.contentWindow.postMessage({ type: "mkk-player-name", name: playerName }, "https://mkk-ai.vercel.app"); } catch (e) {}
+            var device = null; try { device = localStorage.getItem("mkk_device_key"); } catch (e) {}
+            try { frames.ai.contentWindow.postMessage({ type: "mkk-player-name", name: playerName, device: device }, "https://mkk-ai.vercel.app"); } catch (e) {}
           }
         }
         function registerNameNow(name) {
@@ -721,13 +722,15 @@
           } catch (err) {}
           var standalone = false;
           try { standalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true; } catch (err) {}
-          fetch("https://mkk-ai.vercel.app/api/entry-notify", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ source: "hub", name: name, standalone: standalone, registerOnly: true }), keepalive: true }).catch(function () {});
+          var device = null; try { device = localStorage.getItem("mkk_device_key"); } catch (err) {}
+          fetch("https://mkk-ai.vercel.app/api/entry-notify", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ source: "hub", name: name, standalone: standalone, device: device, registerOnly: true }), keepalive: true }).catch(function () {});
         }
         window.addEventListener("message", function (e) {
           if (e.origin !== "https://games-one-ashen.vercel.app") return;
           if (!e.data || e.data.type !== "mkk-player-name") return;
           var previousName = playerName;
           playerName = cleanPlayerName(e.data.name);
+          try { if (e.data.device && /^[A-Za-z0-9_-]{16,80}$/.test(e.data.device)) localStorage.setItem("mkk_device_key", e.data.device); } catch (err) {}
           try {
             if (playerName) localStorage.setItem("mkk_player_name", playerName);
             else localStorage.removeItem("mkk_player_name");
@@ -803,7 +806,9 @@
   <script>(function(){try{
     function nm(){try{var v=String(localStorage.getItem('mkk_player_name')||'').replace(/[\u0000-\u001f\u007f]/g,' ').replace(/\s+/g,' ').trim().slice(0,40);return v||null}catch(e){return null}}
     var standalone=false;try{standalone=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true}catch(e){}
-    function send(src){fetch('https://mkk-ai.vercel.app/api/entry-notify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({source:src,name:nm(),standalone:standalone}),keepalive:true}).catch(function(){})}
+    function deviceKey(){try{var k=localStorage.getItem('mkk_device_key');if(!k||!/^[A-Za-z0-9_-]{16,80}$/.test(k)){k='d'+Date.now().toString(36)+Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2);localStorage.setItem('mkk_device_key',k)}return k}catch(e){return null}}
+    function send(src,ping){fetch('https://mkk-ai.vercel.app/api/entry-notify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({source:src,name:nm(),standalone:standalone,device:deviceKey(),registerOnly:ping===true,ping:ping===true}),keepalive:true}).catch(function(){})}
+    setInterval(function(){if(!document.hidden)send('hub',true)},30000);
     if(!sessionStorage.getItem('mkk_entry_hub')){sessionStorage.setItem('mkk_entry_hub','1');send('hub')}
     function installed(){try{if(localStorage.getItem('mkk_install_notified'))return;localStorage.setItem('mkk_install_notified','1');send('install')}catch(e){}}
     window.addEventListener('appinstalled',installed);
