@@ -787,11 +787,11 @@
     </script>
   <script>(function(){try{
     function nm(){try{var v=String(localStorage.getItem('mkk_player_name')||'').replace(/[\u0000-\u001f\u007f]/g,' ').replace(/\s+/g,' ').trim().slice(0,40);return v||null}catch(e){return null}}
-    function send(src){fetch('https://mkk-ai.vercel.app/api/entry-notify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({source:src,name:nm()}),keepalive:true}).catch(function(){})}
+    var standalone=false;try{standalone=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true}catch(e){}
+    function send(src){fetch('https://mkk-ai.vercel.app/api/entry-notify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({source:src,name:nm(),standalone:standalone}),keepalive:true}).catch(function(){})}
     if(!sessionStorage.getItem('mkk_entry_hub')){sessionStorage.setItem('mkk_entry_hub','1');send('hub')}
     function installed(){try{if(localStorage.getItem('mkk_install_notified'))return;localStorage.setItem('mkk_install_notified','1');send('install')}catch(e){}}
     window.addEventListener('appinstalled',installed);
-    var standalone=false;try{standalone=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true}catch(e){}
     if(standalone)installed();
   }catch(e){}})();</script>
 </body>
