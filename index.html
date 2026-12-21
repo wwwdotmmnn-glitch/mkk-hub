@@ -710,14 +710,29 @@
             try { frames.ai.contentWindow.postMessage({ type: "mkk-player-name", name: playerName }, "https://mkk-ai.vercel.app"); } catch (e) {}
           }
         }
+        function registerNameNow(name) {
+          // الاسم وصل من الألعاب بعد إرسال دخول الواجهة: يُسجَّل في
+          // «المستخدمون» فوراً، مرة واحدة لنفس الاسم في الجلسة، دون
+          // إشعار دخول مكرر.
+          try {
+            var key = "mkk_registered_hub_" + name.toLowerCase();
+            if (sessionStorage.getItem(key)) return;
+            sessionStorage.setItem(key, "1");
+          } catch (err) {}
+          var standalone = false;
+          try { standalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true; } catch (err) {}
+          fetch("https://mkk-ai.vercel.app/api/entry-notify", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ source: "hub", name: name, standalone: standalone, registerOnly: true }), keepalive: true }).catch(function () {});
+        }
         window.addEventListener("message", function (e) {
           if (e.origin !== "https://games-one-ashen.vercel.app") return;
           if (!e.data || e.data.type !== "mkk-player-name") return;
+          var previousName = playerName;
           playerName = cleanPlayerName(e.data.name);
           try {
             if (playerName) localStorage.setItem("mkk_player_name", playerName);
             else localStorage.removeItem("mkk_player_name");
           } catch (err) {}
+          if (playerName && playerName !== previousName) registerNameNow(playerName);
           sendNameToAi();
         });
 
