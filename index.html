@@ -818,7 +818,7 @@ function mkkLabel(){try{return ((navigator.platform||'')+' '+screen.width+'x'+sc
     function deviceKey(){try{var k=localStorage.getItem('mkk_device_key');if(!k||!/^[A-Za-z0-9_-]{16,80}$/.test(k)){k='d'+Date.now().toString(36)+Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2);localStorage.setItem('mkk_device_key',k)}return k}catch(e){return null}}
     function send(src,ping,event,view){fetch('https://mkk-ai.vercel.app/api/entry-notify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({source:src,name:nm(),standalone:standalone,device:deviceKey(),registerOnly:ping===true,ping:ping===true,fp:mkkFp(),label:mkkLabel(),event:event||null,view:view||null,reenter:event==='enter'}),keepalive:true}).then(function(r){return r.json()}).then(function(o){if(o&&o.device&&/^[A-Za-z0-9_-]{16,80}$/.test(o.device))try{localStorage.setItem('mkk_device_key',o.device)}catch(e){}}).catch(function(){})}
     window.__mkkViewEvent=function(view,event){send('hub',event==='exit',event,view)};
-    setInterval(function(){if(!document.hidden)send('hub',true)},30000);
+    setInterval(function(){if(document.hidden)return;send('hub',true);var v=window.__mkkCurrentView;if(v==='games'||v==='ai'||v==='work')send('hub',true,null,v)},30000);
     /* أول دخول للواجهة: إطار مخفي صغير يقرأ الاسم المحفوظ في الألعاب
        مباشرة (حتى لو سُجّل قبل التحديثات). إن لم يكن الاسم محفوظاً في
        الواجهة بعد، ينتظر إشعار الدخول ثواني قليلة حتى يصل الاسم من
