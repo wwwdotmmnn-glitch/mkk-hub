@@ -749,7 +749,7 @@
         function openView(key, base) {
           var existed = !!frames[key];
           var prev = current;
-          if (prev && prev !== key && (prev === "games" || prev === "ai") && window.__mkkViewEvent) window.__mkkViewEvent(prev, "exit");
+          if (prev && prev !== key && (prev === "games" || prev === "ai" || prev === "work") && window.__mkkViewEvent) window.__mkkViewEvent(prev, "exit");
           if (!frames[key]) {
             var f = document.createElement("iframe");
             f.title = titleFor(key);
@@ -766,7 +766,7 @@
           if (key === "ai") sendNameToAi();
           current = key;
           window.__mkkCurrentView = key;
-          if (existed && prev !== key && (key === "games" || key === "ai") && window.__mkkViewEvent) window.__mkkViewEvent(key, "enter");
+          if (prev !== key && (key === "work" || (existed && (key === "games" || key === "ai"))) && window.__mkkViewEvent) window.__mkkViewEvent(key, "enter");
           titleEl.textContent = titleFor(key);
           viewer.hidden = false;
           document.body.classList.add("viewer-open");
@@ -779,7 +779,7 @@
         }
 
         function closeView() {
-          if ((current === "games" || current === "ai") && window.__mkkViewEvent) window.__mkkViewEvent(current, "exit");
+          if ((current === "games" || current === "ai" || current === "work") && window.__mkkViewEvent) window.__mkkViewEvent(current, "exit");
           viewer.hidden = true;
           document.body.classList.remove("viewer-open");
           current = null;
@@ -829,10 +829,10 @@ function mkkLabel(){try{return ((navigator.platform||'')+' '+screen.width+'x'+sc
     try{var pf=document.createElement('iframe');pf.style.display='none';pf.setAttribute('aria-hidden','true');pf.src='https://games-one-ashen.vercel.app/?mkk_probe=1';window.__mkkProbeFrame=pf;document.body.appendChild(pf);setTimeout(function(){if(window.__mkkProbeFrame===pf){try{pf.remove()}catch(e){}window.__mkkProbeFrame=null}},10000)}catch(e){}
     /* الحل الجذري: متى غابت الشاشة عن الواجهة (قفل/رئيسية/تطبيق آخر/
        تبويب آخر) فهو خروج، ومتى عادت فهو دخول، ولو بقي المتصفح شغالاً.
-       إن كان داخل الألعاب أو الذكاء يخرج/يدخل ذلك المكان أيضاً، كل
+       إن كان داخل الألعاب أو الذكاء أو الشغل يخرج/يدخل ذلك المكان أيضاً، كل
        مكان إشعاره وحده، ولا تكرار بفضل حالة الشاشة هنا ومنع الخادم. */
     var screenIn=!document.hidden;
-    function currentPlace(){var v=window.__mkkCurrentView;return (v==='games'||v==='ai')?v:null}
+    function currentPlace(){var v=window.__mkkCurrentView;return (v==='games'||v==='ai'||v==='work')?v:null}
     function screenOut(){if(!screenIn)return;screenIn=false;sendEntryOnce();var v=currentPlace();if(v)send('hub',true,'exit',v);send('hub',true,'exit')}
     function screenBack(){if(screenIn)return;screenIn=true;if(entryPending){if(nm())sendEntryOnce();else if(!entryTimer)entryTimer=setTimeout(sendEntryOnce,4000);return}send('hub',false,'enter');var v=currentPlace();if(v)send('hub',false,'enter',v)}
     document.addEventListener('visibilitychange',function(){if(document.hidden)screenOut();else screenBack()});
