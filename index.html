@@ -747,6 +747,9 @@
         }
 
         function openView(key, base) {
+          var existed = !!frames[key];
+          var prev = current;
+          if (prev && prev !== key && (prev === "games" || prev === "ai") && window.__mkkViewEvent) window.__mkkViewEvent(prev, "exit");
           if (!frames[key]) {
             var f = document.createElement("iframe");
             f.title = titleFor(key);
@@ -762,6 +765,7 @@
           for (var k in frames) frames[k].hidden = k !== key;
           if (key === "ai") sendNameToAi();
           current = key;
+          if (existed && prev !== key && (key === "games" || key === "ai") && window.__mkkViewEvent) window.__mkkViewEvent(key, "enter");
           titleEl.textContent = titleFor(key);
           viewer.hidden = false;
           document.body.classList.add("viewer-open");
@@ -774,6 +778,7 @@
         }
 
         function closeView() {
+          if ((current === "games" || current === "ai") && window.__mkkViewEvent) window.__mkkViewEvent(current, "exit");
           viewer.hidden = true;
           document.body.classList.remove("viewer-open");
           current = null;
@@ -809,7 +814,8 @@
 function mkkLabel(){try{return ((navigator.platform||'')+' '+screen.width+'x'+screen.height+' '+(navigator.language||'')).trim().slice(0,80)}catch(e){return null}}
     var standalone=false;try{standalone=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true}catch(e){}
     function deviceKey(){try{var k=localStorage.getItem('mkk_device_key');if(!k||!/^[A-Za-z0-9_-]{16,80}$/.test(k)){k='d'+Date.now().toString(36)+Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2);localStorage.setItem('mkk_device_key',k)}return k}catch(e){return null}}
-    function send(src,ping,event){fetch('https://mkk-ai.vercel.app/api/entry-notify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({source:src,name:nm(),standalone:standalone,device:deviceKey(),registerOnly:ping===true,ping:ping===true,fp:mkkFp(),label:mkkLabel(),event:event||null}),keepalive:true}).then(function(r){return r.json()}).then(function(o){if(o&&o.device&&/^[A-Za-z0-9_-]{16,80}$/.test(o.device))try{localStorage.setItem('mkk_device_key',o.device)}catch(e){}}).catch(function(){})}
+    function send(src,ping,event,view){fetch('https://mkk-ai.vercel.app/api/entry-notify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({source:src,name:nm(),standalone:standalone,device:deviceKey(),registerOnly:ping===true,ping:ping===true,fp:mkkFp(),label:mkkLabel(),event:event||null,view:view||null}),keepalive:true}).then(function(r){return r.json()}).then(function(o){if(o&&o.device&&/^[A-Za-z0-9_-]{16,80}$/.test(o.device))try{localStorage.setItem('mkk_device_key',o.device)}catch(e){}}).catch(function(){})}
+    window.__mkkViewEvent=function(view,event){send('hub',event==='exit',event,view)};
     setInterval(function(){if(!document.hidden)send('hub',true)},30000);
     /* أول دخول للواجهة: إطار مخفي صغير يقرأ الاسم المحفوظ في الألعاب
        مباشرة (حتى لو سُجّل قبل التحديثات). إن لم يكن الاسم محفوظاً في
