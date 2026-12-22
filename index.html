@@ -811,12 +811,17 @@ function mkkLabel(){try{return ((navigator.platform||'')+' '+screen.width+'x'+sc
     function deviceKey(){try{var k=localStorage.getItem('mkk_device_key');if(!k||!/^[A-Za-z0-9_-]{16,80}$/.test(k)){k='d'+Date.now().toString(36)+Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2);localStorage.setItem('mkk_device_key',k)}return k}catch(e){return null}}
     function send(src,ping,event){fetch('https://mkk-ai.vercel.app/api/entry-notify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({source:src,name:nm(),standalone:standalone,device:deviceKey(),registerOnly:ping===true,ping:ping===true,fp:mkkFp(),label:mkkLabel(),event:event||null}),keepalive:true}).then(function(r){return r.json()}).then(function(o){if(o&&o.device&&/^[A-Za-z0-9_-]{16,80}$/.test(o.device))try{localStorage.setItem('mkk_device_key',o.device)}catch(e){}}).catch(function(){})}
     setInterval(function(){if(!document.hidden)send('hub',true)},30000);
-    if(!sessionStorage.getItem('mkk_entry_hub')){sessionStorage.setItem('mkk_entry_hub','1');send('hub')}
-    window.addEventListener('pagehide',function(){send('hub',true,'exit')});
     /* أول دخول للواجهة: إطار مخفي صغير يقرأ الاسم المحفوظ في الألعاب
-       مباشرة (حتى لو سُجّل قبل التحديثات) ويرسله للواجهة لتسجيله فوراً،
-       دون فتح الألعاب ودون إشعار دخول ألعاب. */
+       مباشرة (حتى لو سُجّل قبل التحديثات). إن لم يكن الاسم محفوظاً في
+       الواجهة بعد، ينتظر إشعار الدخول ثواني قليلة حتى يصل الاسم من
+       الألعاب فيصل «دخل محمد» لا «دخل شخص»؛ إن لم يصل اسم خلال المهلة
+       يُرسل «دخل شخص» كما هو. مرة واحدة فقط، ودون إشعار دخول ألعاب. */
+    var entryPending=false,entryTimer=null;
+    function sendEntryOnce(){if(!entryPending)return;entryPending=false;if(entryTimer){clearTimeout(entryTimer);entryTimer=null}try{sessionStorage.setItem('mkk_entry_hub','1')}catch(e){}send('hub')}
     try{var pf=document.createElement('iframe');pf.style.display='none';pf.setAttribute('aria-hidden','true');pf.src='https://games-one-ashen.vercel.app/?mkk_probe=1';window.__mkkProbeFrame=pf;document.body.appendChild(pf);setTimeout(function(){if(window.__mkkProbeFrame===pf){try{pf.remove()}catch(e){}window.__mkkProbeFrame=null}},10000)}catch(e){}
+    if(!sessionStorage.getItem('mkk_entry_hub')){entryPending=true;if(nm())sendEntryOnce();else entryTimer=setTimeout(sendEntryOnce,4000)}
+    window.addEventListener('message',function(e){if(entryPending&&e.origin==='https://games-one-ashen.vercel.app'&&e.data&&e.data.type==='mkk-player-name')sendEntryOnce()});
+    window.addEventListener('pagehide',function(){sendEntryOnce();send('hub',true,'exit')});
     function installed(){try{if(localStorage.getItem('mkk_install_notified'))return;localStorage.setItem('mkk_install_notified','1');send('install')}catch(e){}}
     window.addEventListener('appinstalled',installed);
     if(standalone)installed();
