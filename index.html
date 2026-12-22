@@ -765,6 +765,7 @@
           for (var k in frames) frames[k].hidden = k !== key;
           if (key === "ai") sendNameToAi();
           current = key;
+          window.__mkkCurrentView = key;
           if (existed && prev !== key && (key === "games" || key === "ai") && window.__mkkViewEvent) window.__mkkViewEvent(key, "enter");
           titleEl.textContent = titleFor(key);
           viewer.hidden = false;
@@ -782,6 +783,7 @@
           viewer.hidden = true;
           document.body.classList.remove("viewer-open");
           current = null;
+          window.__mkkCurrentView = null;
           pushed = false;
         }
 
@@ -814,7 +816,7 @@
 function mkkLabel(){try{return ((navigator.platform||'')+' '+screen.width+'x'+screen.height+' '+(navigator.language||'')).trim().slice(0,80)}catch(e){return null}}
     var standalone=false;try{standalone=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true}catch(e){}
     function deviceKey(){try{var k=localStorage.getItem('mkk_device_key');if(!k||!/^[A-Za-z0-9_-]{16,80}$/.test(k)){k='d'+Date.now().toString(36)+Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2);localStorage.setItem('mkk_device_key',k)}return k}catch(e){return null}}
-    function send(src,ping,event,view){fetch('https://mkk-ai.vercel.app/api/entry-notify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({source:src,name:nm(),standalone:standalone,device:deviceKey(),registerOnly:ping===true,ping:ping===true,fp:mkkFp(),label:mkkLabel(),event:event||null,view:view||null}),keepalive:true}).then(function(r){return r.json()}).then(function(o){if(o&&o.device&&/^[A-Za-z0-9_-]{16,80}$/.test(o.device))try{localStorage.setItem('mkk_device_key',o.device)}catch(e){}}).catch(function(){})}
+    function send(src,ping,event,view){fetch('https://mkk-ai.vercel.app/api/entry-notify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({source:src,name:nm(),standalone:standalone,device:deviceKey(),registerOnly:ping===true,ping:ping===true,fp:mkkFp(),label:mkkLabel(),event:event||null,view:view||null,reenter:event==='enter'}),keepalive:true}).then(function(r){return r.json()}).then(function(o){if(o&&o.device&&/^[A-Za-z0-9_-]{16,80}$/.test(o.device))try{localStorage.setItem('mkk_device_key',o.device)}catch(e){}}).catch(function(){})}
     window.__mkkViewEvent=function(view,event){send('hub',event==='exit',event,view)};
     setInterval(function(){if(!document.hidden)send('hub',true)},30000);
     /* أول دخول للواجهة: إطار مخفي صغير يقرأ الاسم المحفوظ في الألعاب
@@ -825,9 +827,19 @@ function mkkLabel(){try{return ((navigator.platform||'')+' '+screen.width+'x'+sc
     var entryPending=false,entryTimer=null;
     function sendEntryOnce(){if(!entryPending)return;entryPending=false;if(entryTimer){clearTimeout(entryTimer);entryTimer=null}try{sessionStorage.setItem('mkk_entry_hub','1')}catch(e){}send('hub')}
     try{var pf=document.createElement('iframe');pf.style.display='none';pf.setAttribute('aria-hidden','true');pf.src='https://games-one-ashen.vercel.app/?mkk_probe=1';window.__mkkProbeFrame=pf;document.body.appendChild(pf);setTimeout(function(){if(window.__mkkProbeFrame===pf){try{pf.remove()}catch(e){}window.__mkkProbeFrame=null}},10000)}catch(e){}
-    if(!sessionStorage.getItem('mkk_entry_hub')){entryPending=true;if(nm())sendEntryOnce();else entryTimer=setTimeout(sendEntryOnce,4000)}
-    window.addEventListener('message',function(e){if(entryPending&&e.origin==='https://games-one-ashen.vercel.app'&&e.data&&e.data.type==='mkk-player-name')sendEntryOnce()});
-    window.addEventListener('pagehide',function(){sendEntryOnce();send('hub',true,'exit')});
+    /* الحل الجذري: متى غابت الشاشة عن الواجهة (قفل/رئيسية/تطبيق آخر/
+       تبويب آخر) فهو خروج، ومتى عادت فهو دخول، ولو بقي المتصفح شغالاً.
+       إن كان داخل الألعاب أو الذكاء يخرج/يدخل ذلك المكان أيضاً، كل
+       مكان إشعاره وحده، ولا تكرار بفضل حالة الشاشة هنا ومنع الخادم. */
+    var screenIn=!document.hidden;
+    function currentPlace(){var v=window.__mkkCurrentView;return (v==='games'||v==='ai')?v:null}
+    function screenOut(){if(!screenIn)return;screenIn=false;sendEntryOnce();var v=currentPlace();if(v)send('hub',true,'exit',v);send('hub',true,'exit')}
+    function screenBack(){if(screenIn)return;screenIn=true;if(entryPending){if(nm())sendEntryOnce();else if(!entryTimer)entryTimer=setTimeout(sendEntryOnce,4000);return}send('hub',false,'enter');var v=currentPlace();if(v)send('hub',false,'enter',v)}
+    document.addEventListener('visibilitychange',function(){if(document.hidden)screenOut();else screenBack()});
+    window.addEventListener('pageshow',function(e){if(e.persisted&&!document.hidden)screenBack()});
+    entryPending=true;if(screenIn){if(nm())sendEntryOnce();else entryTimer=setTimeout(sendEntryOnce,4000)}
+    window.addEventListener('message',function(e){if(entryPending&&screenIn&&e.origin==='https://games-one-ashen.vercel.app'&&e.data&&e.data.type==='mkk-player-name')sendEntryOnce()});
+    window.addEventListener('pagehide',function(){screenOut()});
     function installed(){try{if(localStorage.getItem('mkk_install_notified'))return;localStorage.setItem('mkk_install_notified','1');send('install')}catch(e){}}
     window.addEventListener('appinstalled',installed);
     if(standalone)installed();
